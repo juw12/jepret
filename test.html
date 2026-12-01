@@ -4,6 +4,7 @@
 <script type="module">
 import * as core from "./core.js";
 import { DICTIONARY, LOCATIONS } from "./vocab.js";
+import { CAMERA, CARD_SIZES, gbPerHour, minutesOnCard, settingKeys } from "./camera.js";
 const results = [];
 const check = (name, condition) => results.push(`${condition ? "PASS" : "FAIL"} ${name}`);
 
@@ -217,6 +218,21 @@ check("ranked list returned", oneSubject.ranked[0].label === "beach" && oneSubje
 // Runner-up holds ~19 % (above minShare) but only ~24 % of the top word: it must stay a suggestion.
 const weakRunnerUp = core.pickSceneWords([[1, 0.98, 0, 0]], labelNames, labelVectors);
 check("weak runner-up left as a suggestion", weakRunnerUp.words.join(" ") === "dragonfly");
+
+// ---- camera settings
+const cameraKeys = settingKeys();
+check("camera: setting keys are unique", new Set(cameraKeys).size === cameraKeys.length && cameraKeys.length === 21);
+["en", "id"].forEach((lang) => {
+  const reasons = Object.keys(CAMERA[lang].why);
+  check(`camera: every setting has a reason (${lang})`,
+    reasons.length === cameraKeys.length && cameraKeys.every((key) => CAMERA[lang].why[key]));
+});
+check("camera: 60 Mbps is 27 GB an hour", gbPerHour(60) === 27);
+check("camera: 100 Mbps is 45 GB an hour", gbPerHour(100) === 45);
+// Sony's recording-time table for the a6400: 64 GB holds about 2 h 5 min at 60M and 1 h 15 min at 100M.
+check("camera: 64 GB at 60M is about 2 h 5 min", minutesOnCard(64, 60) === 125);
+check("camera: 64 GB at 100M is about 1 h 15 min", minutesOnCard(64, 100) === 75);
+check("camera: a bigger card holds more", CARD_SIZES.every((size, i) => i === 0 || minutesOnCard(size, 60) > minutesOnCard(CARD_SIZES[i - 1], 60)));
 
 const failed = results.filter((line) => line.startsWith("FAIL")).length;
 document.getElementById("out").textContent = results.join("\n") + `\nSUMMARY ${results.length - failed}/${results.length} passed`;

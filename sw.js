@@ -1,6 +1,6 @@
 // Jepret service worker: makes the app installable and usable offline.
 // Photos are never cached or sent anywhere; only the app's own files are.
-const VERSION = "jepret-v13";
+const VERSION = "jepret-v14";
 const SHELL = [
   "./",
   "index.html",
@@ -11,6 +11,7 @@ const SHELL = [
   "describe.js",
   "earn.js",
   "onspot.js",
+  "camera.js",
   "icon.svg",
   "icon-192.png",
   "icon-512.png",
