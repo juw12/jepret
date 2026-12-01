@@ -5,6 +5,7 @@ import {
 import { DICTIONARY, LOCATIONS, SHOT_LIST } from "./vocab.js";
 import { EARN, renderEarn } from "./earn.js";
 import { renderOnSpot } from "./onspot.js";
+import { CAMERA, renderCamera } from "./camera.js";
 
 const SHUTTERSTOCK_BY_ADOBE = {
   1: ["Animals/Wildlife"], 2: ["Buildings/Landmarks"], 3: ["Business/Finance"], 4: ["Food and Drink"],
@@ -21,7 +22,7 @@ const TEXT = {
     lead: "Jepret removes blurry and duplicate shots, writes titles and keywords, and makes the CSV files Adobe Stock and Shutterstock ask for.",
     pickPhotos: "Choose photos", pick: "Choose a folder (SD card)", demo: "Try with demo photos", install: "Install app",
     getapp: "Get the app:", getwin: "Windows (Jepret.exe)",
-    getphone: "Phone: open this page in Chrome, then menu › Add to Home screen",
+    getphone: "Android: open this page in Chrome, then menu › Add to Home screen. iPhone: open it in Safari, then Share › Add to Home Screen",
     s1: "Pick the photos your camera sent to your phone, or the DCIM folder on your SD card",
     s2: "Check the picks, type 3-5 words per scene",
     tip: "Sony camera to phone (Imaging Edge Mobile or Creators' App)? Set the transfer size to Original first. The default 2M copies are about 2 MP, below Adobe Stock's 4 MP minimum.",
@@ -44,6 +45,7 @@ const TEXT = {
     ready: (n) => `${n} photos ready to export.`, needWords: (n) => `${n} scene(s) still need a description.`,
     none: "No JPG photos found there.", kwCount: (n) => `${n} / 49 keywords`,
     earnLink: "Other ways to earn with your camera: local paid jobs ↓",
+    cameraLink: "Camera settings for the a6400: small files, good quality ↓",
     kwAdd: "Add keywords, then press Enter (commas for several)", kwRemove: (w) => `Remove keyword: ${w}`,
     fillWords: "Fill in the words for me", fillAuto: "Do this by itself next time",
     fillNote: "Recognises each scene on this device; photos are not uploaded. The first time it downloads about 90 MB, then it works offline. Check the words: the AI can be wrong.",
@@ -66,7 +68,7 @@ const TEXT = {
     lead: "Jepret membuang foto blur dan dobel, menulis judul dan kata kunci, dan membuat file CSV yang diminta Adobe Stock dan Shutterstock.",
     pickPhotos: "Pilih foto", pick: "Pilih folder (SD card)", demo: "Coba dengan foto demo", install: "Pasang aplikasi",
     getapp: "Unduh aplikasi:", getwin: "Windows (Jepret.exe)",
-    getphone: "HP: buka halaman ini di Chrome, lalu menu › Tambahkan ke layar utama",
+    getphone: "Android: buka halaman ini di Chrome, lalu menu › Tambahkan ke layar utama. iPhone: buka di Safari, lalu Bagikan › Tambah ke Layar Utama",
     s1: "Pilih foto yang dikirim kamera ke HP, atau folder DCIM di SD card",
     s2: "Cek pilihan, ketik 3-5 kata per adegan",
     tip: "Kirim dari kamera Sony ke HP (Imaging Edge Mobile atau Creators' App)? Ubah ukuran kirim ke Original dulu. Salinan bawaan 2M hanya sekitar 2 MP, di bawah minimum Adobe Stock 4 MP.",
@@ -89,6 +91,7 @@ const TEXT = {
     ready: (n) => `${n} foto siap diekspor.`, needWords: (n) => `${n} adegan masih perlu deskripsi.`,
     none: "Tidak ada foto JPG di sana.", kwCount: (n) => `${n} / 49 kata kunci`,
     earnLink: "Cara lain cari uang dengan kameramu: kerja lokal berbayar ↓",
+    cameraLink: "Setelan kamera a6400: file kecil, kualitas bagus ↓",
     kwAdd: "Tambah kata kunci, lalu tekan Enter (pakai koma untuk beberapa)", kwRemove: (w) => `Hapus kata kunci: ${w}`,
     fillWords: "Isikan kata-katanya untukku", fillAuto: "Lakukan otomatis lain kali",
     fillNote: "Mengenali tiap adegan di perangkat ini; foto tidak diunggah. Pertama kali mengunduh sekitar 90 MB, setelah itu bisa offline. Cek kata-katanya: AI bisa salah.",
@@ -123,6 +126,8 @@ function applyLanguage() {
   });
   $("#lang").textContent = state.lang === "en" ? "ID" : "EN";
   $("#earn-title").textContent = EARN[state.lang].title;
+  $("#camera-title").textContent = CAMERA[state.lang].title;
+  renderCamera($("#camera"), state.lang);
   renderOnSpot($("#onspot"), state.lang);
   renderEarn($("#earn"), state.lang);
   if (state.groups.length) renderReview();
@@ -790,6 +795,14 @@ function init() {
   $("#earn-jump").addEventListener("click", () => {
     $("#earn-panel details").open = true;
   });
+  $("#camera-jump").addEventListener("click", () => {
+    $("#camera-panel details").open = true;
+  });
+  // A bookmark or home-screen link that ends in #camera-panel opens straight on the settings.
+  if (location.hash === "#camera-panel") {
+    $("#camera-panel details").open = true;
+    $("#camera-panel").scrollIntoView();
+  }
   $("#proof-name").value = localStorage.getItem("jepret-proof-name") || "";
   $("#make-proofs").addEventListener("click", () => {
     makeProofs().catch((error) => {

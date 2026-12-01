@@ -25,6 +25,7 @@ Jepret is for people with a mirrorless or DSLR camera, a full-time job and littl
 5. **Words, automatic if you want:** **Fill in the words for me** recognises each scene on your device (CLIP image model, about 90 MB once, then offline) and writes 1-3 scene words, with other guesses one tap away. Tick *Do this by itself next time* and it runs after every load. Check the words: it can be wrong.
 6. **Export:** `adobe_stock.csv` and `shutterstock.csv` in each site's CSV upload format, plus the keepers copied to a folder (Chrome/Edge) or handed to the phone's share sheet. Every exported photo carries its title and keywords **inside the file** (XMP + IPTC), so the stock sites fill them in on upload.
 7. **Client proofs:** watermarked 2000 px previews of the keepers, with your name, for paid local jobs.
+8. **Camera settings:** the Sony a6400 set up once for small files that still look good (JPEG Fine, 4K 25p 60M), as a list to tick off with the camera in your other hand, plus how many hours of video fit on your card. Opens directly at https://juw12.github.io/jepret/#camera-panel.
 
 See [`sample/`](sample/) for real output made from the demo photos.
 
@@ -89,7 +90,7 @@ python -m http.server 8000      # then open http://localhost:8000
 ```
 
 `core.js` holds the pure logic (tested in `test.html`, including the XMP/IPTC writer and scene-word picking), `vocab.js` the keyword dictionary,
-locations and shot list, `describe.js` the on-device recogniser, `earn.js` the local-jobs cards, `app.js` the UI.
+locations and shot list, `describe.js` the on-device recogniser, `earn.js` the local-jobs cards, `camera.js` the camera settings list, `app.js` the UI.
 The recogniser model (`models/`, CLIP ViT-B/32 image encoder, 8-bit) and its word list are built by `.github/workflows/clip-model.yml`
 running `tools/build_clip.py`, which also writes `models/selftest.json` from six Wikimedia Commons test photos.
 `sw.js` caches the app so it works offline. `app/` wraps the same files into `Jepret.exe` with [Tauri 2](https://tauri.app) (WebView2);
