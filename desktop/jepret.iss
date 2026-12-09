@@ -18,7 +18,7 @@
 #endif
 
 [Setup]
-AppId={{E81247BA-698B-569E-A6DE-E1E1C366EEFB}
+AppId={{9E786C4E-08DD-5092-B214-9C0A78C5C50B}
 AppName=Jepret
 AppVersion={#AppVersion}
 AppVerName=Jepret {#AppVersion}
